@@ -76,6 +76,7 @@ a{color:inherit}
 h2{margin:0;font:500 clamp(34px,4.4vw,52px)/1.05 "Cormorant Garamond",serif}
 .sechead p{margin:0;color:var(--soft);max-width:46ch}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.grid .card:last-child:nth-child(odd){grid-column:1/-1}
 .card{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);transition:transform .35s ease,border-color .35s,box-shadow .35s}
 .card:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 30px 60px -36px rgba(0,0,0,.9),0 0 0 1px rgba(216,181,109,.15)}
 .art{position:relative;height:clamp(190px,22vw,240px);display:grid;place-items:center;overflow:hidden;
@@ -102,6 +103,10 @@ h2{margin:0;font:500 clamp(34px,4.4vw,52px)/1.05 "Cormorant Garamond",serif}
 .pl{transform-origin:100% 100%;animation:swayL 3.4s ease-in-out infinite}
 .pr{transform-origin:0 100%;animation:swayR 3.4s ease-in-out infinite}
 .ripple{transform-origin:50% 50%;animation:ripple 3.4s ease-out infinite}
+.swing{transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite}
+.twinkle{transform-origin:50% 50%;animation:twinkle 2.4s ease-in-out infinite}.t2{animation-delay:1.2s}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes twinkle{0%,100%{transform:scale(.4);opacity:.2}50%{transform:scale(1);opacity:1}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes flick{0%,100%{transform:scale(1,1)}30%{transform:scale(.88,1.12) rotate(-3deg)}60%{transform:scale(1.05,.95) rotate(2deg)}}
 @keyframes rise{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-11px);opacity:0}}
@@ -314,7 +319,10 @@ const PIECES = [
    url:"https://abhinneet-gif.github.io/Perfume-alchemy-play/"},
   {name:"The Divine Lotus Garden", cat:"Digital wedding invitation", icon:"lotus",
    desc:"An interactive wedding invitation for four ceremonies, with its own wedding games arcade, Shaadi Ke Khiladi.",
-   url:"https://sample-invitation.audigital.in/"}
+   url:"https://shaadi.audigital.in/"},
+  {name:"Shaadi Ke Khiladi", cat:"Wedding games arcade", icon:"rings",
+   desc:"A playful arcade of wedding games for guests, built as part of The Divine Lotus Garden invitation.",
+   url:"https://shaadi.audigital.in/shaadi-ke-khiladi.html#home"}
 ];
 /* ================================================================= */
 
@@ -322,11 +330,12 @@ const ICONS = {
   shades:`<svg viewBox="0 0 48 48"><g class="spin"><circle cx="24" cy="15.5" r="9.5" fill="url(#gold)" opacity=".95"/><circle cx="16" cy="29.5" r="9.5" fill="url(#silver)" opacity=".9"/><circle cx="32" cy="29.5" r="9.5" fill="url(#rose)" opacity=".9"/></g></svg>`,
   diya:`<svg viewBox="0 0 48 48"><path class="flame" d="M24 5c4.5 6 6 9.5 6 12.5a6 6 0 0 1-12 0C18 14.5 19.5 11 24 5z" fill="url(#flame)"/><path d="M7 26h34c-2 8.5-8.5 12.5-17 12.5S9 34.5 7 26z" fill="url(#gold)"/><path d="M9 26h30" stroke="#fff3cf" stroke-width=".8" opacity=".6"/><rect x="18.5" y="38.5" width="11" height="3" fill="url(#gold)" opacity=".8"/></svg>`,
   bottle:`<svg viewBox="0 0 48 48"><rect x="18" y="5" width="12" height="5.5" fill="url(#gold)"/><rect x="21" y="10.5" width="6" height="6" fill="url(#gold)" opacity=".7"/><rect x="11.5" y="16.5" width="25" height="26" rx="5" fill="rgba(246,228,173,.08)" stroke="url(#gold)" stroke-width="1.6"/><rect x="14.5" y="27" width="19" height="12.5" rx="3" fill="url(#rose)" opacity=".75"/><circle class="bub" cx="20" cy="36" r="1.7" fill="#fff6e4"/><circle class="bub b2" cx="27" cy="35" r="1.3" fill="#fff6e4"/><circle class="bub b3" cx="23.5" cy="37.5" r="1" fill="#fff6e4"/></svg>`,
+  rings:`<svg viewBox="0 0 48 48"><g class="swing"><circle cx="19" cy="27" r="10" fill="none" stroke="url(#gold)" stroke-width="3.2"/><circle cx="29" cy="27" r="10" fill="none" stroke="url(#rose)" stroke-width="3.2"/><path d="M15.5 15.5l3.5-5 3.5 5-3.5 3.2z" fill="url(#silver)"/></g><path class="twinkle" d="M36 8l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff3cf"/><path class="twinkle t2" d="M9 12l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#fff3cf"/></svg>`,
   lotus:`<svg viewBox="0 0 48 48"><path class="pl" d="M24 33c-9-1-15-8-15-16 7.5 1 13 6.5 15 16z" fill="url(#rose)" opacity=".9"/><path class="pr" d="M24 33c9-1 15-8 15-16-7.5 1-13 6.5-15 16z" fill="url(#rose)" opacity=".9"/><path d="M24 8c5.5 6.5 5.5 17.5 0 25-5.5-7.5-5.5-18.5 0-25z" fill="url(#gold)"/><path d="M11 39.5h26" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"/><path class="ripple" d="M15 43h18" stroke="#d8b56d" stroke-width="1.2" stroke-linecap="round"/></svg>`
 };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const domain = u => u.replace(/^https?:\/\//,"").replace(/\/$/,"");
+const domain = u => u.replace(/^https?:\/\//,"").replace(/#.*$/,"").replace(/\/$/,"");
 
 document.getElementById("grid").innerHTML = PIECES.map((p,i) => `
   <a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">
